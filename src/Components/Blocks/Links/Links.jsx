@@ -29,7 +29,7 @@ function Links({ children, ...props }) {
 					{/* <p>Министерство туризма КЧР</p> */}
 				</a>
 				<a
-					href='https://посетикчр.рф/'
+					href='https://откройкчр.рф/'
 					target='_blank'
 					rel='noopener noreferrer'
 					aria-label='Туристический портал Карачаево-Черкесии'

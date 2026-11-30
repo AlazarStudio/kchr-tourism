@@ -33,7 +33,7 @@ function LinksWhite({ children, isScrolled }) {
 				</a>
 				<a
 					className={styles.tourism}
-					href='https://посетикчр.рф/'
+					href='https://откройкчр.рф/'
 					target='_blank'
 					rel='noopener noreferrer'
 					aria-label='Туристический портал Карачаево-Черкесии'
