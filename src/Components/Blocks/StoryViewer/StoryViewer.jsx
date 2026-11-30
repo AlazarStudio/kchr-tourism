@@ -73,8 +73,13 @@ function StoryViewer({ stories, onClose }) {
 		[stories]
 	)
 
+	// Клик по затемнению вокруг кадра закрывает просмотр (как в вебе у Instagram)
+	const handleOverlayClick = event => {
+		if (event.target === event.currentTarget) onClose()
+	}
+
 	return (
-		<div className={styles.storyViewerOverlay}>
+		<div className={styles.storyViewerOverlay} onClick={handleOverlayClick}>
 			<div className={styles.storyViewerContainer}>
 				{ready ? (
 					<Stories
@@ -84,7 +89,6 @@ function StoryViewer({ stories, onClose }) {
 						height='100%'
 						preloadCount={4}
 						keyboardNavigation
-						preventDefault
 						onAllStoriesEnd={onClose}
 						storyInnerContainerStyles={{ background: '#000' }}
 						progressContainerStyles={{ padding: '10px 10px 0' }}
