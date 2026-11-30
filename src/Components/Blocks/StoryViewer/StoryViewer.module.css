@@ -1,9 +1,6 @@
 .storyViewerOverlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   background: rgba(0, 0, 0, 0.8);
   display: flex;
   align-items: center;
@@ -17,23 +14,97 @@
   height: 100%;
   max-width: 432px;
   max-height: 768px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* кадр сторис */
+.frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #000;
+}
+
+.backdrop {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  object-fit: cover;
+  filter: blur(26px) brightness(0.55);
+  transform: scale(1.08);
+}
+
+.photo {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  user-select: none;
 }
 
 .closeButton {
   position: absolute;
-  top: 20px;
+  top: 24px;
   right: 10px;
-  background: transparent;
-  font-size: 25px;
-  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
   outline: none;
   cursor: pointer;
   z-index: 9999;
+  transition: background 0.2s ease-in-out;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.55);
 }
 
 .closeButton img {
-  width: 32px;
-  height: 32px;
-  object-fit: cover;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .storyViewerContainer {
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+  }
 }
